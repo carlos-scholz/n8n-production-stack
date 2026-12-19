@@ -42,7 +42,7 @@ Self-hosted [n8n](https://n8n.io) ready for real workloads: **PostgreSQL**, **au
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-user>/n8n-production-stack.git
+git clone https://github.com/carlos-scholz/n8n-production-stack.git
 cd n8n-production-stack
 cp .env.example .env
 
@@ -151,7 +151,7 @@ docker compose exec postgres psql -U n8n -d n8n   # database shell
 ## Need this set up for your business?
 
 I deploy and maintain n8n stacks and build automations and dashboards on top of them.
-**Contact:** <your-email / Upwork profile link>
+**Contact:** [Upwork](https://www.upwork.com/freelancers/~01e2d1f5dc2171bf1d) · [LinkedIn](https://www.linkedin.com/in/carlos-scholz/)
 
 ## License
 
