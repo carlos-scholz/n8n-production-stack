@@ -1,0 +1,33 @@
+# Local testing only. Use with N8N_DOMAIN=n8n.localhost:
+#   cp docker-compose.local.example.yml docker-compose.override.yml
+# Compose loads docker-compose.override.yml automatically, so the scripts keep working.
+#
+# Makes n8n trust Caddy's local CA, so n8n can call its own https URL
+# (needed e.g. by the AI Assistant connection test). Not needed with a real domain.
+services:
+  caddy:
+    depends_on: !reset []   # Caddy starts first, so its local CA exists before n8n starts
+
+  local-ca:
+    # One-shot: copies Caddy's root CA (readable only by root) to a volume n8n can read.
+    image: caddy:2.11.9-alpine
+    restart: "no"
+    depends_on:
+      - caddy
+    entrypoint: ["sh", "-c", "until [ -f /data/caddy/pki/authorities/local/root.crt ]; do sleep 1; done; cp /data/caddy/pki/authorities/local/root.crt /ca/root.crt && chmod 644 /ca/root.crt"]
+    volumes:
+      - caddy_data:/data:ro
+      - local_ca:/ca
+    network_mode: none
+
+  n8n:
+    depends_on:
+      local-ca:
+        condition: service_completed_successfully
+    environment:
+      NODE_EXTRA_CA_CERTS: /ca/root.crt
+    volumes:
+      - local_ca:/ca:ro
+
+volumes:
+  local_ca:

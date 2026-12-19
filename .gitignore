@@ -1,0 +1,7 @@
+.env
+backups/
+local-files/*
+!local-files/.gitkeep
+docker-compose.override.yml
+# personal notes for Claude Code, not part of the published project
+CLAUDE.md
