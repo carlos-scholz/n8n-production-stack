@@ -2,6 +2,8 @@
 
 Self-hosted [n8n](https://n8n.io) ready for real workloads: **PostgreSQL**, **automatic HTTPS**, **backups**, and **safe upgrades** — all in Docker Compose. Deploy on any VPS in about 10 minutes.
 
+![Demo: a webhook workflow runs JavaScript and Python Code nodes in the sandboxed task runners](docs/demo.gif)
+
 ```
             Internet
                │  :80 / :443
